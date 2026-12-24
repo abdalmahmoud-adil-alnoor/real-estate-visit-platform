@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dar Visit · Real Estate and Property Visit Booking Platform</title>
+<meta name="description" content="Saudi real estate listings, property visit booking, comparison, mortgage calculator and district price analytics. Fictional demo data. Developer Abdalmahmoud Adil Alnoor Suliman.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Dar Visit home">
+    <span class="brandMark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40V20l16-12 16 12v20h-9V27H17v13z"/><circle cx="24" cy="20" r="3.4"/></svg></span>
+    <span><strong>Dar Visit</strong><small data-i18n="tagline">Saudi homes, visits made simple</small></span>
+  </a>
+  <nav class="mainNav" aria-label="Main">
+    <a href="#listings" data-i18n="navListings">Listings</a>
+    <a href="#analytics" data-i18n="navAnalytics">Price analytics</a>
+    <a href="#calculator" data-i18n="navCalculator">Calculator</a>
+    <a href="#dashboard" data-i18n="navDashboard">My space</a>
+  </nav>
+  <div class="topActions">
+    <button class="iconBtn" id="notifyBtn" type="button" aria-label="Notifications">🔔<span class="badge" id="notifyBadge" hidden>0</span></button>
+    <button class="ghostBtn" id="langBtn" type="button">العربية</button>
+    <button class="ghostBtn" id="themeBtn" type="button" aria-label="Toggle theme">◐</button>
+    <span id="authArea"></span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="heroCopy">
+      <p class="eyebrow" data-i18n="heroEyebrow">Riyadh · Jeddah · Al Khobar · Dammam · Makkah · Madinah</p>
+      <h1 data-i18n="heroTitle">Find a home you love. Book the visit in minutes.</h1>
+      <p class="heroSub" data-i18n="heroSub">Apartments, villas, duplexes, penthouses and offices across Saudi cities, with honest demo listings, side by side comparison, a mortgage and rent calculator, and agent visit booking.</p>
+      <form class="heroSearch" id="heroSearch">
+        <input id="heroQuery" type="search" data-i18n-ph="searchPh" placeholder="Search district, city or keyword">
+        <select id="heroCity" aria-label="City"></select>
+        <button class="primaryBtn" type="submit" data-i18n="search">Search</button>
+      </form>
+      <div class="heroStats" id="heroStats"></div>
+      <p class="demoNote" data-i18n="demoNote">Every listing here is fictional demo data in SAR, created to show the full product flow.</p>
+    </div>
+    <div class="heroArt" aria-hidden="true">
+      <svg viewBox="0 0 560 460" role="img">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3b36"/><stop offset="1" stop-color="#14705f"/></linearGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c879"/><stop offset="1" stop-color="#d99a3d"/></linearGradient>
+        </defs>
+        <rect width="560" height="460" rx="28" fill="url(#sky)"/>
+        <circle cx="452" cy="86" r="42" fill="url(#gold)" opacity=".95"/>
+        <g fill="#e9f5ef" opacity=".16"><circle cx="80" cy="70" r="3"/><circle cx="150" cy="110" r="2.4"/><circle cx="330" cy="60" r="2.6"/><circle cx="500" cy="170" r="2.2"/></g>
+        <g>
+          <rect x="56" y="190" width="86" height="210" rx="8" fill="#0e4f45"/>
+          <rect x="158" y="120" width="104" height="280" rx="10" fill="#0a423b"/>
+          <path d="M196 120l14-58h14l14 58z" fill="#0a423b"/>
+          <rect x="282" y="170" width="92" height="230" rx="8" fill="#116355"/>
+          <path d="M392 400V268l58-44 58 44v132h-34v-72h-48v72z" fill="#e8dcc3"/>
+          <path d="M384 272l66-52 66 52-10 12-56-44-56 44z" fill="url(#gold)"/>
+        </g>
+        <g fill="#ffd98a">
+          <rect x="72" y="214" width="16" height="20" rx="3"/><rect x="102" y="214" width="16" height="20" rx="3" opacity=".45"/>
+          <rect x="72" y="256" width="16" height="20" rx="3" opacity=".5"/><rect x="102" y="256" width="16" height="20" rx="3"/>
+          <rect x="180" y="152" width="18" height="24" rx="3"/><rect x="216" y="152" width="18" height="24" rx="3" opacity=".4"/>
+          <rect x="180" y="198" width="18" height="24" rx="3" opacity=".55"/><rect x="216" y="198" width="18" height="24" rx="3"/>
+          <rect x="180" y="244" width="18" height="24" rx="3"/><rect x="216" y="290" width="18" height="24" rx="3"/>
+          <rect x="302" y="200" width="16" height="22" rx="3"/><rect x="334" y="200" width="16" height="22" rx="3" opacity=".45"/>
+          <rect x="302" y="246" width="16" height="22" rx="3" opacity=".5"/><rect x="334" y="292" width="16" height="22" rx="3"/>
+        </g>
+        <path d="M0 400h560v60H0z" fill="#08302b"/>
+        <g stroke="#2fae8f" stroke-width="5" stroke-linecap="round"><path d="M70 402c4-26-8-38-24-46M70 402c2-28 14-40 30-46M70 402v-52"/></g>
+        <g stroke="#2fae8f" stroke-width="5" stroke-linecap="round"><path d="M516 404c4-24-8-36-22-43M516 404c2-26 13-38 28-43M516 404v-50"/></g>
+      </svg>
+      <div class="heroCard">
+        <strong data-i18n="heroCardTitle">Next available visit</strong>
+        <span id="heroCardText">Tomorrow · 10:30 · Al Olaya, Riyadh</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="listings">
+    <div class="sectionHead">
+      <div><p class="eyebrow" data-i18n="listingsEyebrow">Explore properties</p>
+      <h2 data-i18n="listingsTitle">Listings across Saudi Arabia</h2></div>
+      <div class="segmented" role="tablist" aria-label="Listing type">
+        <button type="button" data-listing="" class="active" data-i18n="all">All</button>
+        <button type="button" data-listing="sale" data-i18n="forSale">For sale</button>
+        <button type="button" data-listing="rent" data-i18n="forRent">For rent</button>
+      </div>
+    </div>
+    <form class="filters card" id="filters">
+      <label><span data-i18n="keyword">Keyword</span><input id="fQuery" type="search" data-i18n-ph="searchPh" placeholder="Search district, city or keyword"></label>
+      <label><span data-i18n="city">City</span><select id="fCity"></select></label>
+      <label><span data-i18n="district">District</span><select id="fDistrict"></select></label>
+      <label><span data-i18n="type">Type</span><select id="fType"></select></label>
+      <label><span data-i18n="minRooms">Rooms at least</span><select id="fRooms"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label><span data-i18n="minArea">Area at least (sqm)</span><input id="fArea" type="number" min="0" placeholder="0"></label>
+      <label class="rangeLabel"><span><span data-i18n="maxPrice">Max price</span> · <strong id="priceOut"></strong></span>
+        <input id="fPrice" type="range" min="2000" max="6000000" step="1000" value="6000000"></label>
+      <label><span data-i18n="sort">Sort</span><select id="fSort">
+        <option value="featured" data-i18n="sortFeatured">Featured</option>
+        <option value="priceAsc" data-i18n="sortPriceAsc">Price low to high</option>
+        <option value="priceDesc" data-i18n="sortPriceDesc">Price high to low</option>
+        <option value="areaDesc" data-i18n="sortArea">Largest area</option>
+        <option value="rating" data-i18n="sortRating">Top rated</option>
+      </select></label>
+      <label class="checkLabel"><input id="fFav" type="checkbox"> <span data-i18n="favOnly">Favorites only</span></label>
+      <button class="ghostBtn" type="button" id="clearFilters" data-i18n="clear">Clear filters</button>
+    </form>
+    <p class="resultLine" id="resultLine" role="status"></p>
+    <div class="grid" id="propertyGrid"></div>
+    <div class="empty card" id="emptyState" hidden>
+      <h3 data-i18n="emptyTitle">No properties match these filters</h3>
+      <p data-i18n="emptySub">Try a wider price range or another district.</p>
+    </div>
+  </section>
+
+  <section class="section split" id="analytics">
+    <div class="card panel">
+      <p class="eyebrow" data-i18n="analyticsEyebrow">Market snapshot</p>
+      <h2 data-i18n="analyticsTitle">Price analytics by district</h2>
+      <p class="muted" data-i18n="analyticsSub">Average sale price per square metre from the fictional demo listings, in SAR.</p>
+      <div id="districtChart" class="chart"></div>
+    </div>
+    <div class="card panel">
+      <p class="eyebrow" data-i18n="citiesEyebrow">Coverage</p>
+      <h2 data-i18n="citiesTitle">Listings by city</h2>
+      <div id="cityChart" class="chart"></div>
+      <div class="insight" id="insightBox"></div>
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="card panel calcPanel">
+      <div>
+        <p class="eyebrow" data-i18n="calcEyebrow">Plan with confidence</p>
+        <h2 data-i18n="calcTitle">Mortgage and rent calculator</h2>
+        <div class="segmented" id="calcTabs">
+          <button type="button" data-calc="mortgage" class="active" data-i18n="mortgage">Mortgage</button>
+          <button type="button" data-calc="rent" data-i18n="rentAfford">Rent affordability</button>
+          <button type="button" data-calc="yield" data-i18n="yieldTab">Rental yield</button>
+        </div>
+        <div id="calcInputs"></div>
+      </div>
+      <div class="calcResult" id="calcResult" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section" id="dashboard">
+    <div class="sectionHead">
+      <div><p class="eyebrow" data-i18n="dashEyebrow">Your account</p>
+      <h2 data-i18n="dashTitle">My space</h2></div>
+      <div class="demoAccounts" id="demoAccounts"></div>
+    </div>
+    <div id="dashboardBody"></div>
+  </section>
+
+  <section class="section howItWorks">
+    <h2 data-i18n="howTitle">How visit booking works</h2>
+    <div class="steps">
+      <article class="card step"><span>1</span><h3 data-i18n="step1T">Search and compare</h3><p data-i18n="step1">Filter by city, district, price, rooms and area, then compare up to four homes side by side.</p></article>
+      <article class="card step"><span>2</span><h3 data-i18n="step2T">Pick a time slot</h3><p data-i18n="step2">Choose a day and an available slot with the listing agent. Booked slots are blocked automatically.</p></article>
+      <article class="card step"><span>3</span><h3 data-i18n="step3T">Meet and decide</h3><p data-i18n="step3">Message the agent, get notifications, visit the property and leave a review after your tour.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Dar Visit</strong> · <span data-i18n="footerNote">Real Estate and Property Visit Booking Platform. Fictional demo data in SAR.</span></p>
+  <p>Developer: Abdalmahmoud Adil Alnoor Suliman · المطور: عبدالمحمود عادل النور سليمان</p>
+</footer>
+
+<div class="compareTray" id="compareTray" hidden>
+  <span id="compareText"></span>
+  <button class="primaryBtn" id="openCompare" type="button" data-i18n="compareNow">Compare now</button>
+  <button class="ghostBtn" id="clearCompare" type="button" data-i18n="clear">Clear</button>
+</div>
+
+<div class="modalBackdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" id="modalBox">
+    <button class="iconBtn modalClose" id="modalClose" type="button" aria-label="Close">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<aside class="drawer" id="notifyDrawer" hidden aria-label="Notifications">
+  <div class="drawerHead"><h3 data-i18n="notifications">Notifications</h3>
+  <button class="iconBtn" id="notifyClose" type="button" aria-label="Close">✕</button></div>
+  <div id="notifyList"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dar Visit · Real Estate and Property Visit Booking Platform</title>
+<meta name="description" content="Saudi real estate listings and property visit booking powered by a Python and SQLite REST API. Fictional demo data. Developer Abdalmahmoud Adil Alnoor Suliman.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brandMark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40V20l16-12 16 12v20h-9V27H17v13z"/><circle cx="24" cy="20" r="3.4"/></svg></span>
+    <span><strong>Dar Visit</strong><small id="tagline">Saudi homes, visits made simple</small></span>
+  </a>
+  <nav class="mainNav"><a href="#listings" id="navListings">Listings</a><a href="#analytics" id="navAnalytics">Price analytics</a><a href="#calculator" id="navCalc">Calculator</a><a href="#dashboard" id="navDash">My space</a></nav>
+  <div class="topActions">
+    <button class="ghostBtn" id="langBtn" type="button">العربية</button>
+    <span id="authArea"></span>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Riyadh · Jeddah · Al Khobar · Dammam · Makkah · Madinah</p>
+      <h1 id="heroTitle">Find a home you love. Book the visit in minutes.</h1>
+      <p class="heroSub" id="heroSub">Live data from the Python and SQLite REST API. Apartments, villas, duplexes, penthouses and offices with agent visit booking, comparison and price analytics.</p>
+      <form class="heroSearch" id="heroSearch">
+        <input id="heroQuery" type="search" placeholder="Search district, city or keyword">
+        <select id="heroCity" aria-label="City"></select>
+        <button class="primaryBtn" type="submit" id="searchBtn">Search</button>
+      </form>
+      <div class="heroStats" id="heroStats"></div>
+      <p class="demoNote" id="demoNote">Every listing is fictional demo data in SAR. Demo accounts use password demo1234.</p>
+    </div>
+    <div class="heroArt" aria-hidden="true"><div id="heroArt"></div>
+      <div class="heroCard"><strong id="heroCardTitle">Next available visit</strong><span>Tomorrow · 10:30 · Al Olaya, Riyadh</span></div>
+    </div>
+  </section>
+  <section class="section" id="listings">
+    <div class="sectionHead"><div><p class="eyebrow" id="listEyebrow">Explore properties</p>
+      <h2 id="listTitle">Listings across Saudi Arabia</h2></div>
+      <div class="segmented" id="listingTabs">
+        <button type="button" data-listing="" class="active">All</button>
+        <button type="button" data-listing="sale">For sale</button>
+        <button type="button" data-listing="rent">For rent</button>
+      </div>
+    </div>
+    <form class="filters card" id="filters">
+      <label><span id="lKeyword">Keyword</span><input id="fQuery" type="search"></label>
+      <label><span id="lCity">City</span><select id="fCity"></select></label>
+      <label><span id="lDistrict">District</span><select id="fDistrict"></select></label>
+      <label><span id="lType">Type</span><select id="fType"></select></label>
+      <label><span id="lRooms">Rooms at least</span><select id="fRooms"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label><span id="lArea">Area at least (sqm)</span><input id="fArea" type="number" min="0"></label>
+      <label class="rangeLabel"><span><span id="lPrice">Max price</span> · <strong id="priceOut"></strong></span>
+        <input id="fPrice" type="range" min="2000" max="6000000" step="1000" value="6000000"></label>
+      <label><span id="lSort">Sort</span><select id="fSort">
+        <option value="featured">Featured</option><option value="price_asc">Price low to high</option>
+        <option value="price_desc">Price high to low</option><option value="area_desc">Largest area</option>
+        <option value="newest">Newest</option></select></label>
+      <button class="ghostBtn" type="button" id="clearFilters">Clear filters</button>
+    </form>
+    <p class="resultLine" id="resultLine" role="status"></p>
+    <div class="grid" id="propertyGrid"></div>
+  </section>
+  <section class="section split" id="analytics">
+    <div class="card panel"><p class="eyebrow">Market snapshot</p><h2 id="analyticsTitle">Price analytics by district</h2>
+      <p class="muted" id="analyticsSub">Average price per square metre from the API, in SAR.</p><div id="districtChart" class="chart"></div></div>
+    <div class="card panel"><p class="eyebrow">Coverage</p><h2 id="citiesTitle">Listings by city</h2><div id="cityChart" class="chart"></div>
+      <div class="insight" id="insightBox"></div></div>
+  </section>
+  <section class="section" id="calculator">
+    <div class="card panel calcPanel">
+      <div><p class="eyebrow">Plan with confidence</p><h2 id="calcTitle">Mortgage calculator</h2>
+        <div class="calcInputs" id="calcInputs"></div></div>
+      <div class="calcResult" id="calcResult" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="section" id="dashboard">
+    <div class="sectionHead"><div><p class="eyebrow">Your account</p><h2 id="dashTitle">My space</h2></div>
+      <div class="demoAccounts" id="demoAccounts"></div></div>
+    <div id="dashboardBody"></div>
+  </section>
+</main>
+<footer>
+  <p><strong>Dar Visit</strong> · Real Estate and Property Visit Booking Platform. Fictional demo data in SAR.</p>
+  <p>Developer: Abdalmahmoud Adil Alnoor Suliman · المطور: عبدالمحمود عادل النور سليمان</p>
+</footer>
+<div class="compareTray" id="compareTray" hidden><span id="compareText"></span>
+  <button class="primaryBtn" id="openCompare" type="button">Compare now</button>
+  <button class="ghostBtn" id="clearCompare" type="button">Clear</button></div>
+<div class="modalBackdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="iconBtn modalClose" id="modalClose" type="button" aria-label="Close">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
